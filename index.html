@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alejo Network — Scale Your Sales with Data & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:       #000000;
+      --white:       #FFFFFF;
+      --orange:      #FF6B00;
+      --orange-dark: #CC5500;
+      --gray1:       #0D0D0D;
+      --gray2:       #111111;
+      --gray3:       #1A1A1A;
+      --gray4:       #222222;
+      --border:      #2A2A2A;
+      --muted:       #666666;
+      --subtle:      #444444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITIES ─── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+    .accent { color: var(--orange); }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 20px;
+    }
+    .section-tag::before {
+      content: ''; display: block; width: 28px; height: 2px; background: var(--orange);
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 0.93; letter-spacing: -0.01em;
+      color: var(--white);
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange); color: var(--white);
+      border: 2px solid var(--orange);
+      padding: 16px 40px;
+      font-family: 'Barlow', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-primary:hover { background: transparent; color: var(--orange); }
+    .btn-outline {
+      display: inline-block;
+      background: transparent; color: var(--white);
+      border: 2px solid var(--border);
+      padding: 16px 40px;
+      font-family: 'Barlow', sans-serif; font-weight: 700;
+      font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: border-color 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--white); }
+    .divider { height: 1px; background: var(--border); }
+    .img-placeholder {
+      background: var(--gray3);
+      border: 1px dashed var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--subtle);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .img-placeholder svg { opacity: 0.4; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 68px; background: rgba(0,0,0,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 80px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px; letter-spacing: 0.04em; color: var(--white);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--orange); color: var(--white); border: none;
+      padding: 10px 28px; cursor: pointer;
+      font-family: 'Barlow', sans-serif; font-weight: 700;
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--orange-dark); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh; padding: 160px 0 100px;
+      border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .hero-watermark {
+      position: absolute; right: -60px; top: 50%;
+      transform: translateY(-52%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 380px; line-height: 1;
+      color: var(--white); opacity: 0.025;
+      pointer-events: none; user-select: none;
+      letter-spacing: -0.06em; white-space: nowrap;
+    }
+    .hero-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 80px;
+      display: grid; grid-template-columns: 1fr 480px; gap: 80px; align-items: center;
+    }
+    .hero-tag-pill {
+      display: inline-block; border: 1px solid var(--orange); color: var(--orange);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 6px 18px; margin-bottom: 36px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(80px, 11vw, 152px);
+      line-height: 0.88; letter-spacing: -0.025em;
+      margin-bottom: 36px;
+    }
+    .hero-sub {
+      font-size: 17px; color: #999999; line-height: 1.75;
+      max-width: 520px; margin-bottom: 44px;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 600; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-image-block {
+      width: 100%; height: 520px; position: relative;
+    }
+    .hero-img-main {
+      width: 100%; height: 100%;
+    }
+    .hero-img-badge {
+      position: absolute; bottom: -24px; left: -24px;
+      background: var(--orange); padding: 24px 28px;
+      border: 4px solid var(--black);
+    }
+    .hero-img-badge .big { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; }
+    .hero-img-badge .small { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; }
+    .hero-stats {
+      max-width: 1280px; margin: 80px auto 0; padding: 0 80px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      padding-top: 48px;
+    }
+    .hero-stat { padding: 0 32px; border-right: 1px solid var(--border); }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat .num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 64px;
+      color: var(--orange); letter-spacing: 0.02em; line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 12px; color: var(--muted); font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      background: var(--orange); overflow: hidden;
+      padding: 14px 0; border-top: none;
+    }
+    .ticker-track {
+      display: flex; white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 20px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--white);
+      padding: 0 32px;
+    }
+    .ticker-dot { width: 6px; height: 6px; background: var(--white); border-radius: 50%; opacity: 0.6; flex-shrink: 0; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 120px 0; border-bottom: 1px solid var(--border); }
+    .services-head {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: end; margin-bottom: 72px;
+    }
+    .services-desc { font-size: 16px; color: var(--muted); line-height: 1.85; align-self: end; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .service-card {
+      background: var(--black); padding: 52px 44px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--gray2); }
+    .service-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: transparent; transition: background 0.3s;
+    }
+    .service-card:hover::after { background: var(--orange); }
+    .service-num {
+      font-family: 'Bebas Neue', sans-serif; font-size: 72px;
+      color: var(--gray4); line-height: 1; margin-bottom: 20px;
+      transition: color 0.3s;
+    }
+    .service-card:hover .service-num { color: var(--gray3); }
+    .service-badge {
+      display: inline-block; background: var(--orange); color: var(--white);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 12px; margin-bottom: 16px;
+    }
+    .service-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 30px; text-transform: uppercase; letter-spacing: 0.02em;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .service-text { font-size: 14px; color: #666666; line-height: 1.75; }
+    .service-text strong { color: #AAAAAA; font-weight: 600; }
+    .service-img {
+      width: 100%; height: 180px; margin-top: 28px;
+    }
+
+    /* ─── ADVANTAGE ─── */
+    #advantage { padding: 120px 0; background: var(--gray1); border-bottom: 1px solid var(--border); }
+    .adv-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); margin-top: 64px; }
+    .adv-card {
+      background: var(--gray1); padding: 52px 40px;
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .adv-card:hover { border-color: var(--orange); background: var(--gray2); }
+    .adv-icon-wrap {
+      width: 56px; height: 56px;
+      border: 2px solid var(--border); display: flex;
+      align-items: center; justify-content: center;
+      margin-bottom: 28px; font-size: 24px;
+      transition: border-color 0.3s;
+    }
+    .adv-card:hover .adv-icon-wrap { border-color: var(--orange); }
+    .adv-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 24px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--white); margin-bottom: 14px;
+    }
+    .adv-text { font-size: 14px; color: #666666; line-height: 1.75; }
+
+    /* ─── SECTORS ─── */
+    #sectors { padding: 120px 0; border-bottom: 1px solid var(--border); }
+    .sectors-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); margin-top: 64px; }
+    .sector-card {
+      background: var(--black); padding: 44px 32px;
+      transition: background 0.3s; display: flex; flex-direction: column; gap: 0;
+    }
+    .sector-card:hover { background: var(--gray2); }
+    .sector-icon-box {
+      width: 52px; height: 52px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 24px;
+      transition: border-color 0.3s;
+    }
+    .sector-card:hover .sector-icon-box { border-color: var(--orange); }
+    .sector-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 20px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--white); margin-bottom: 12px;
+    }
+    .sector-text { font-size: 13px; color: #555555; line-height: 1.65; }
+    .sector-img { width: 100%; height: 140px; margin-top: 24px; }
+
+    /* ─── ABOUT ─── */
+    #about { padding: 120px 0; background: var(--gray1); border-bottom: 1px solid var(--border); }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+    .about-left { position: relative; }
+    .about-img-main { width: 100%; height: 560px; }
+    .about-stat-card {
+      position: absolute; bottom: -32px; right: -32px;
+      background: var(--orange); padding: 36px 40px;
+      border: 6px solid var(--gray1);
+    }
+    .about-stat-card .big { font-family: 'Bebas Neue', sans-serif; font-size: 80px; line-height: 1; color: var(--white); }
+    .about-stat-card .lbl { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); margin-top: 4px; }
+    .about-right { padding-left: 40px; }
+    .about-tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1; color: var(--orange);
+      margin-bottom: 32px; letter-spacing: -0.01em;
+    }
+    .about-text { font-size: 16px; color: #888888; line-height: 1.85; }
+    .about-text strong { color: var(--white); font-weight: 600; }
+    .about-text p + p { margin-top: 20px; }
+    .about-list { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .about-list li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #AAAAAA;
+    }
+    .about-list li::before {
+      content: ''; display: block; width: 20px; height: 2px; background: var(--orange); flex-shrink: 0;
+    }
+
+    /* ─── TESTIMONIALS (placeholder) ─── */
+    #testimonials { padding: 120px 0; border-bottom: 1px solid var(--border); }
+    .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); margin-top: 64px; }
+    .testimonial-card {
+      background: var(--black); padding: 44px 36px;
+    }
+    .testimonial-quote {
+      font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--orange); line-height: 1; margin-bottom: 20px;
+    }
+    .testimonial-text { font-size: 15px; color: #888888; line-height: 1.8; font-style: italic; margin-bottom: 28px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .t-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--gray4); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--orange);
+    }
+    .t-name { font-size: 14px; font-weight: 700; color: var(--white); }
+    .t-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ─── CLIENTS LOGO BAR ─── */
+    #clients { padding: 80px 0; border-bottom: 1px solid var(--border); background: var(--gray1); }
+    .clients-label {
+      text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 48px;
+    }
+    .clients-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .client-logo-box {
+      background: var(--gray1); height: 100px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .client-logo-placeholder {
+      width: 160px; height: 48px;
+    }
+
+    /* ─── CTA FINAL ─── */
+    #cta {
+      padding: 160px 0;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-bg-text {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -52%);
+      font-family: 'Bebas Neue', sans-serif; font-size: 300px; white-space: nowrap;
+      color: var(--white); opacity: 0.025; pointer-events: none; user-select: none;
+    }
+    #cta .section-tag { justify-content: center; }
+    #cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 8vw, 110px);
+      line-height: 0.9; letter-spacing: -0.02em;
+      margin-bottom: 28px; position: relative;
+    }
+    #cta p { font-size: 18px; color: #888888; line-height: 1.7; max-width: 540px; margin: 0 auto 52px; position: relative; }
+    .cta-btns { display: flex; justify-content: center; gap: 16px; position: relative; }
+    .cta-contact-info {
+      display: flex; justify-content: center; gap: 48px;
+      margin-top: 60px; padding-top: 48px; border-top: 1px solid var(--border);
+      position: relative;
+    }
+    .cta-contact-item .label { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .cta-contact-item .value { font-size: 16px; font-weight: 600; color: var(--white); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray1); border-top: 1px solid var(--border);
+      padding: 60px 0 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-brand-logo {
+      font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+      color: var(--white); margin-bottom: 16px; display: block;
+    }
+    .footer-tagline { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; }
+    .footer-col-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--subtle); }
+    .footer-social { display: flex; gap: 16px; }
+    .social-btn {
+      width: 36px; height: 36px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 700;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag-pill { animation: fadeUp 0.7s cubic-bezier(0,0,.2,1) 0.1s both; }
+    #hero h1       { animation: fadeUp 0.7s cubic-bezier(0,0,.2,1) 0.25s both; }
+    .hero-sub      { animation: fadeUp 0.7s cubic-bezier(0,0,.2,1) 0.4s both; }
+    .hero-btns     { animation: fadeUp 0.7s cubic-bezier(0,0,.2,1) 0.52s both; }
+    .hero-image-block { animation: fadeUp 0.9s cubic-bezier(0,0,.2,1) 0.3s both; }
+    .hero-stats    { animation: fadeUp 0.7s cubic-bezier(0,0,.2,1) 0.65s both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .container { padding: 0 40px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+      .hero-image-block { height: 380px; }
+      .hero-stats { grid-template-columns: repeat(2,1fr); gap: 40px; }
+      .services-head { grid-template-columns: 1fr; }
+      .adv-grid { grid-template-columns: 1fr 1fr; }
+      .sectors-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-stat-card { right: 0; bottom: -24px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .clients-row { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 24px; }
+      nav .nav-inner { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero, #services, #advantage, #sectors, #about, #testimonials, #clients, #cta { padding: 80px 0; }
+      .hero-stats { grid-template-columns: 1fr 1fr; padding: 0 24px; margin-top: 40px; }
+      .hero-stat { padding: 0 16px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .adv-grid { grid-template-columns: 1fr; }
+      .sectors-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .cta-contact-info { flex-direction: column; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero"><span class="accent">A</span>LEJO NETW<span class="accent">O</span>RK</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#advantage">Why Us</a></li>
+        <li><a href="#sectors">Sectors</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#cta">Contact</a></li>
+      </ul>
+      <button class="nav-cta">Book a Call</button>
+    </div>
+  </nav>
+
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section id="hero">
+    <div class="hero-watermark">ALEJO</div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag-pill">Performance-Driven Digital Agency · US & Colombia</div>
+        <h1>SCALE YOUR<br>SALES WITH<br><span class="accent">DATA & AI.</span></h1>
+        <p class="hero-sub">
+          We specialize in <strong>high-performance Meta & Google Ads</strong> and
+          <strong>AI-driven content editing.</strong> We transform your brand's assets
+          into conversion machines. No filming needed — just results.
+        </p>
+        <div class="hero-btns">
+          <a href="#cta" class="btn-primary">Start Your Growth Strategy</a>
+          <a href="#services" class="btn-outline">View Services</a>
+        </div>
+      </div>
+
+      <!-- HERO IMAGE — replace src with your photo -->
+      <div class="hero-image-block">
+        <div class="img-placeholder hero-img-main">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span>Hero Image · 1200 × 900px recommended</span>
+        </div>
+        <div class="hero-img-badge">
+          <div class="big">7+</div>
+          <div class="small">Years of Digital Evolution</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">7+</div>
+        <div class="lbl">Years of Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">US & CO</div>
+        <div class="lbl">Cross-Border Markets</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">AI</div>
+        <div class="lbl">Powered Content Editing</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">ROI</div>
+        <div class="lbl">Focused Strategies</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ TICKER ═══════════════════ -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-item"><span class="ticker-dot"></span>Meta Ads</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Google Ads</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>AI Content Editing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Digital Branding</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Landing Pages</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Performance Marketing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Paid Media Strategy</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Social Media Ads</div>
+      <!-- duplicated for seamless loop -->
+      <div class="ticker-item"><span class="ticker-dot"></span>Meta Ads</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Google Ads</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>AI Content Editing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Digital Branding</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Landing Pages</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Performance Marketing</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Paid Media Strategy</div>
+      <div class="ticker-item"><span class="ticker-dot"></span>Social Media Ads</div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════ SERVICES ═══════════════════ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-head">
+        <div>
+          <div class="section-tag">What We Do</div>
+          <h2 class="section-title">CORE<br><span class="accent">SERVICES</span></h2>
+        </div>
+        <p class="services-desc">
+          We don't offer everything — we master what moves the needle.
+          Every service is engineered to generate revenue, not just traffic.
+          Real results, delivered with the speed of AI.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <div class="service-badge">Priority #1</div>
+          <h3 class="service-title">Paid Media &amp; Performance</h3>
+          <p class="service-text">
+            <strong>Real results, not just metrics.</strong> We build sales funnels that
+            target your ideal customer in the US and Colombia, optimizing every dollar
+            of your budget. Professional management of Meta Ads &amp; Google Ads campaigns
+            — from creative strategy to daily metric monitoring.
+          </p>
+          <!-- Image placeholder — replace with <img src="your-image.jpg" alt="..."> -->
+          <div class="img-placeholder service-img">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Service Image · 600 × 360px</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <div class="service-badge">Priority #2</div>
+          <h3 class="service-title">AI-Powered Content Editing &amp; Strategy</h3>
+          <p class="service-text">
+            <strong>Content that converts, at the speed of AI.</strong> We take your existing
+            footage or brand assets and use advanced AI tools to edit high-impact videos
+            and graphics. Faster delivery, lower costs, and optimized for social media
+            retention. No film crew needed.
+          </p>
+          <div class="img-placeholder service-img">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Service Image · 600 × 360px</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3 class="service-title">Digital Branding &amp; Graphic Design</h3>
+          <p class="service-text">
+            Creating a <strong>premium identity for your business.</strong> From logo design
+            to professional marketing materials that resonate with a global audience.
+            A strong brand is your most powerful conversion asset.
+          </p>
+          <div class="img-placeholder service-img">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Service Image · 600 × 360px</span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3 class="service-title">Functional Web Design</h3>
+          <p class="service-text">
+            Conversion-focused <strong>landing pages designed to support your ad campaigns.</strong>
+            Every pixel is built to reduce bounce rate and capture leads.
+            Performance, speed, and clarity — the trifecta that turns clicks into customers.
+          </p>
+          <div class="img-placeholder service-img">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Service Image · 600 × 360px</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ ADVANTAGE ═══════════════════ -->
+  <section id="advantage">
+    <div class="container">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">THE ALEJO NETWORK<br><span class="accent">ADVANTAGE</span></h2>
+      <div class="adv-grid">
+
+        <div class="adv-card">
+          <div class="adv-icon-wrap">⚡</div>
+          <h3 class="adv-title">Time Efficiency</h3>
+          <p class="adv-text">AI allows us to deliver professional-grade content in half the time of traditional agencies. Speed without sacrificing quality. Your campaigns go live faster, you generate revenue faster.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon-wrap">🎯</div>
+          <h3 class="adv-title">Strategic Editing</h3>
+          <p class="adv-text">We don't just edit for aesthetics — we edit for retention and sales psychological triggers. Every cut, every frame, every caption is designed to keep your audience watching and buying.</p>
+        </div>
+
+        <div class="adv-card">
+          <div class="adv-icon-wrap">🌎</div>
+          <h3 class="adv-title">Cross-Border Expertise</h3>
+          <p class="adv-text">Deep understanding of both the American and Latin American markets. We know the cultural nuances, the buying psychology, and the platforms that convert in both territories.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ SECTORS ═══════════════════ -->
+  <section id="sectors">
+    <div class="container">
+      <div class="section-tag">Industry Focus</div>
+      <h2 class="section-title">SECTORS OF<br><span class="accent">EXPERTISE</span></h2>
+      <div class="sectors-grid">
+
+        <div class="sector-card">
+          <div class="sector-icon-box">🏢</div>
+          <h3 class="sector-title">Real Estate &amp; Auctions</h3>
+          <p class="sector-text">Strategies for Capital Inversiones Group and similar high-value property clients. Lead generation that attracts serious buyers.</p>
+          <div class="img-placeholder sector-img">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Sector Photo</span>
+          </div>
+        </div>
+
+        <div class="sector-card">
+          <div class="sector-icon-box">🚗</div>
+          <h3 class="sector-title">Automotive Sector</h3>
+          <p class="sector-text">Experience with auto parts and services — proven results for companies like J &amp; C Repuestos. Ads that drive foot traffic and online orders.</p>
+          <div class="img-placeholder sector-img">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Sector Photo</span>
+          </div>
+        </div>
+
+        <div class="sector-card">
+          <div class="sector-icon-box">🏥</div>
+          <h3 class="sector-title">Health &amp; Insurance</h3>
+          <p class="sector-text">Specialized consulting in lead generation for healthcare and insurance providers. Compliance-aware campaigns that convert.</p>
+          <div class="img-placeholder sector-img">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Sector Photo</span>
+          </div>
+        </div>
+
+        <div class="sector-card">
+          <div class="sector-icon-box">🏗️</div>
+          <h3 class="sector-title">Construction &amp; Luxury Living</h3>
+          <p class="sector-text">Marketing for ADDA Construction and exterior design. Luxury positioning that attracts high-value clients and projects.</p>
+          <div class="img-placeholder sector-img">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span>Sector Photo</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ ABOUT ═══════════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-left">
+          <!-- Main about photo — replace with <img src="alejandro.jpg" alt="Alejandro - Alejo Network"> -->
+          <div class="img-placeholder about-img-main">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <span>Team / Alejandro Photo · 600 × 700px</span>
+          </div>
+          <div class="about-stat-card">
+            <div class="big">7</div>
+            <div class="lbl">Years of Digital<br>Evolution</div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="section-tag">About Us</div>
+          <div class="about-tagline">WE MEASURE SUCCESS<br>IN REVENUE,<br>NOT JUST REACH.</div>
+          <div class="about-text">
+            <p>
+              Led by <strong>Alejandro</strong>, Alejo Network is a <strong>digital-first agency</strong>
+              that bridges the gap between creative content and technical performance.
+              We've spent 7 years perfecting the art of digital presence.
+            </p>
+            <p>
+              Today, we leverage AI to ensure our clients stay ahead of the curve,
+              providing <strong>high-end editing and ad strategies that actually drive revenue.</strong>
+              By bridging lightning-fast AI content editing with data-backed Paid Media
+              (Meta &amp; Google Ads), we turn your raw assets into high-converting campaigns.
+            </p>
+            <p>
+              We are not just your agency — <strong>we are your growth engineers.</strong>
+            </p>
+          </div>
+          <ul class="about-list">
+            <li>Personalized attention &amp; dedicated account manager</li>
+            <li>Daily metrics monitoring &amp; budget optimization</li>
+            <li>Measurable results with full transparency</li>
+            <li>Specialized team for every service</li>
+          </ul>
+          <div style="display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;">
+            <a href="#cta" class="btn-primary">Work With Us</a>
+            <a href="#services" class="btn-outline">See Our Services</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-tag">Client Results</div>
+      <h2 class="section-title">WHAT OUR<br><span class="accent">CLIENTS SAY</span></h2>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Add your client testimonial here. Describe the results achieved, the ROI generated, or the transformation they experienced working with Alejo Network.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">CL</div>
+            <div>
+              <div class="t-name">Client Name</div>
+              <div class="t-role">CEO · Company Name</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Add your second client testimonial here. Focus on specific metrics — leads generated, ROAS achieved, or cost per acquisition improvements.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">CL</div>
+            <div>
+              <div class="t-name">Client Name</div>
+              <div class="t-role">Director · Company Name</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">Add your third client testimonial here. Real estate, automotive, health or construction — show results from your key sectors of expertise.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar">CL</div>
+            <div>
+              <div class="t-name">Client Name</div>
+              <div class="t-role">Founder · Company Name</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ CLIENT LOGOS ═══════════════════ -->
+  <section id="clients">
+    <div class="container">
+      <p class="clients-label">Trusted by brands across the US &amp; Colombia</p>
+      <div class="clients-row">
+        <!-- Replace each placeholder with <img src="logo.svg" alt="Client Name"> -->
+        <div class="client-logo-box">
+          <div class="img-placeholder client-logo-placeholder">
+            <span style="font-size:11px;">Client Logo</span>
+          </div>
+        </div>
+        <div class="client-logo-box">
+          <div class="img-placeholder client-logo-placeholder">
+            <span style="font-size:11px;">Client Logo</span>
+          </div>
+        </div>
+        <div class="client-logo-box">
+          <div class="img-placeholder client-logo-placeholder">
+            <span style="font-size:11px;">Client Logo</span>
+          </div>
+        </div>
+        <div class="client-logo-box">
+          <div class="img-placeholder client-logo-placeholder">
+            <span style="font-size:11px;">Client Logo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ CTA FINAL ═══════════════════ -->
+  <section id="cta">
+    <div class="cta-bg-text">GROW</div>
+    <div class="container">
+      <div class="section-tag" style="justify-content:center;">Let's Work Together</div>
+      <h2>READY TO <span class="accent">SCALE</span><br>YOUR BRAND IN THE US?</h2>
+      <p>Let's analyze your current digital presence and build a roadmap for growth. One 15-minute call can change everything.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn-primary" style="font-size:14px;padding:18px 52px;">Book a 15-Min Strategy Call</a>
+        <a href="#" class="btn-outline" style="font-size:14px;padding:18px 52px;">Send a Message</a>
+      </div>
+      <div class="cta-contact-info">
+        <div class="cta-contact-item">
+          <div class="label">Email</div>
+          <div class="value">hello@alejonetwork.com</div>
+        </div>
+        <div class="cta-contact-item">
+          <div class="label">WhatsApp</div>
+          <div class="value">+1 (000) 000-0000</div>
+        </div>
+        <div class="cta-contact-item">
+          <div class="label">Based in</div>
+          <div class="value">US &amp; Colombia</div>
+        </div>
+        <div class="cta-contact-item">
+          <div class="label">Response Time</div>
+          <div class="value">Within 24 hours</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="footer-brand-logo"><span class="accent">A</span>LEJO NETW<span class="accent">O</span>RK</span>
+          <p class="footer-tagline">
+            Performance-driven digital marketing agency. AI-powered content, data-backed ads,
+            and measurable results for brands across the US &amp; Latin America.
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Paid Media &amp; Ads</a></li>
+            <li><a href="#services">AI Content Editing</a></li>
+            <li><a href="#services">Digital Branding</a></li>
+            <li><a href="#services">Web Design</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Sectors</div>
+          <ul class="footer-links">
+            <li><a href="#sectors">Real Estate</a></li>
+            <li><a href="#sectors">Automotive</a></li>
+            <li><a href="#sectors">Health &amp; Insurance</a></li>
+            <li><a href="#sectors">Construction</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="#cta">Book a Strategy Call</a></li>
+            <li><a href="#cta">hello@alejonetwork.com</a></li>
+            <li><a href="#about">About the Agency</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Alejo Network. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">IG</a>
+          <a href="#" class="social-btn">FB</a>
+          <a href="#" class="social-btn">LI</a>
+          <a href="#" class="social-btn">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
